@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "一流科技 Landing Page",
+  "entry": "yiliu-tech-landing.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-05-17T17:20:13.072Z",
+  "updatedAt": "2026-05-17T17:20:13.197Z",
+  "sourceSkillId": "blog-post",
+  "designSystemId": "default",
+  "metadata": {
+    "identifier": "yiliu-tech-landing",
+    "artifactType": "text/html",
+    "inferred": false
+  }
+}

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>一流科技 Yiliu Technology | 你負責模型權重，我負責用戶心動</title>
+  <style>
+    :root {
+      /* Brand Palette (OKLch) */
+      --bg:      oklch(96% 0.01 85);   /* Oat Sand */
+      --fg:      oklch(19% 0.01 250);  /* Deep Carbon Gray */
+      --surface: oklch(100% 0 0);      /* White */
+      --muted:   oklch(50% 0.015 250);
+      --border:  oklch(90% 0.01 85);
+      --accent:  oklch(55% 0.2 260);   /* Precision Blue */
+      
+      --dark-bg: oklch(19% 0.01 250);
+      --dark-fg: oklch(96% 0.01 85);
+      --dark-border: oklch(30% 0.01 250);
+
+      /* Typography */
+      --font-display: 'Iowan Old Style', 'Charter', Georgia, serif;
+      --font-body:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body { 
+      margin: 0; 
+      background: var(--bg); 
+      color: var(--fg); 
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout Utility */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+    .section { padding: 100px 0; }
+    .dark-section { background: var(--dark-bg); color: var(--dark-fg); }
+
+    /* Typography */
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; }
+    h1 { font-size: clamp(48px, 8vw, 72px); line-height: 1.05; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 32px; }
+    .tagline { font-family: var(--font-body); font-size: 20px; color: var(--muted); margin-top: 24px; max-width: 600px; }
+    .eyebrow { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 16px; display: block; }
+
+    /* Masthead */
+    nav.masthead { padding: 40px 0; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: var(--font-display); font-size: 24px; font-weight: 600; text-decoration: none; color: var(--fg); }
+    .nav-links { display: flex; gap: 32px; font-size: 14px; font-weight: 500; }
+    .nav-links a { text-decoration: none; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--fg); }
+
+    /* Hero Visual */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .code-to-ui { 
+      position: relative; 
+      background: var(--dark-bg); 
+      border-radius: 12px; 
+      padding: 32px; 
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      border: 1px solid var(--dark-border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .code-block { font-family: var(--font-mono); font-size: 13px; color: #a5d6ff; line-height: 1.5; }
+    .code-block .keyword { color: #ff7b72; }
+    .code-block .string { color: #a5d6ff; }
+    .code-block .comment { color: #8b949e; }
+    
+    .middleware-node {
+      align-self: center;
+      background: var(--accent);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 0 20px var(--accent);
+      position: relative;
+    }
+    .middleware-node::before, .middleware-node::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 20px;
+      background: var(--dark-border);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .middleware-node::before { bottom: 100%; }
+    .middleware-node::after { top: 100%; }
+
+    .ui-output {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 20px;
+      color: var(--fg);
+      transform: perspective(1000px) rotateX(10deg);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .ui-output header { display: flex; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .ui-output .bar { height: 8px; background: var(--border); border-radius: 4px; margin-bottom: 8px; }
+    .ui-output .bar.short { width: 40%; }
+    .ui-output .btn { width: 60px; height: 20px; background: var(--accent); border-radius: 4px; }
+
+    /* Content Sections */
+    .editorial-content { max-width: 720px; margin: 0 auto; font-size: 18px; line-height: 1.7; }
+    .editorial-content p { margin-bottom: 24px; }
+    
+    /* Service Cards */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+    .service-card { 
+      background: var(--surface); 
+      border: 1px solid var(--border); 
+      padding: 40px; 
+      border-radius: 12px; 
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .service-card:hover { transform: translateY(-8px); border-color: var(--accent); }
+    .service-card h3 { font-size: 24px; margin-bottom: 16px; }
+    .service-card p { font-size: 15px; color: var(--muted); margin: 0; }
+
+    /* Form */
+    .form-container { 
+      background: var(--dark-bg); 
+      color: var(--dark-fg); 
+      padding: 60px; 
+      border-radius: 20px; 
+      max-width: 800px; 
+      margin: 0 auto;
+      border: 1px solid var(--dark-border);
+    }
+    .form-group { margin-bottom: 24px; }
+    .form-group label { display: block; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; margin-bottom: 8px; opacity: 0.6; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--dark-border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      color: white;
+      font-family: var(--font-body);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+    .submit-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.9; }
+
+    /* Success State */
+    #success-screen { display: none; text-align: center; padding: 40px; }
+    #success-screen h2 { margin-bottom: 16px; color: var(--accent); }
+    #success-screen .mono { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Tweaks Panel */
+    .tweaks-panel {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      z-index: 1000;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <nav class="masthead">
+      <a href="/" class="logo">一流科技</a>
+      <div class="nav-links">
+        <a href="#services">服務項目</a>
+        <a href="#story">創辦故事</a>
+        <a href="#apply">預約切磋</a>
+      </div>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text" data-od-id="hero">
+          <span class="eyebrow">AI 原生互動中樞</span>
+          <h1>你負責模型權重，<br>我負責用戶心動。</h1>
+          <p class="tagline">讓你的 AI 核心，長出開箱即用的直覺介面。打破數據儀表板的枯燥，重塑 AI 與人類的第一次接觸。</p>
+        </div>
+        <div class="code-to-ui" data-od-id="hero-visual">
+          <div class="code-block">
+            <span class="comment">// 原始 AI 輸出</span><br>
+            <span class="keyword">const</span> rawData = {<br>
+            &nbsp;&nbsp;intent: <span class="string">"analyze_sales_q3"</span>,<br>
+            &nbsp;&nbsp;confidence: <span class="keyword">0.98</span>,<br>
+            &nbsp;&nbsp;data: [...]<br>
+            };
+          </div>
+          <div class="middleware-node">YILIU MIDDLEWARE</div>
+          <div class="ui-output">
+            <header>
+              <div class="bar short"></div>
+              <div class="btn"></div>
+            </header>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <div style="flex: 1; height: 40px; background: var(--accent); opacity: 0.1; border-radius: 4px;"></div>
+              <div style="flex: 1; height: 40px; background: var(--accent); opacity: 0.2; border-radius: 4px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story" style="background: var(--surface);">
+    <div class="container">
+      <div class="editorial-content">
+        <span class="eyebrow">創辦人的話</span>
+        <h2>資工背景的冷靜，<br>與 HCI 靈魂的熱情。</h2>
+        <p>我是創辦人。在資工（CS）領域深耕多年，我也曾是那個執著於優化模型權重、追求更低延遲的人。但在無數次產品落地的過程中，我看到了一個科技界最大的遺憾：</p>
+        <p><strong>許多頂尖團隊把 90% 的力氣拿去優化後端，最後卻只留給使用者一個塞滿原始數據、極其簡陋的儀表板。</strong></p>
+        <p>這不是科技的終局。AI 不應該只是一個黑盒子輸出，它應該是流動的、能透視使用者意圖、並自動生成最適合當下介面的有機體。我決定成立一流科技，就是要幫技術天才們釋放模型真正的商業價值，讓 AI 不再只是「功能」，而是令人心動的「產品」。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <span class="eyebrow">我們的服務</span>
+        <h2>為什麼開發者選擇我們？</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-od-id="service-1">
+          <span class="eyebrow">01</span>
+          <h3>意圖轉譯 Middleware</h3>
+          <p>將終端用戶的簡單提示詞，精準轉譯為後端可執行的結構化指令。我們處理模糊性，你專注於核心邏輯。</p>
+        </div>
+        <div class="service-card" data-od-id="service-2">
+          <span class="eyebrow">02</span>
+          <h3>動態流體 UI 噴吐</h3>
+          <p>打破固定容器的限制。UI 會隨著 AI 的意圖動態「長出來」，提供最符合當下任務的互動佈局。</p>
+        </div>
+        <div class="service-card" data-od-id="service-3">
+          <span class="eyebrow">03</span>
+          <h3>自動偵錯驗證 Loop</h3>
+          <p>獨家封裝驗證機制。所有 AI 生成的流程必須通過嚴格的自動化測試，確保物理與軟體世界的絕對安全。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-section" id="apply">
+    <div class="container">
+      <div class="form-container" id="form-section">
+        <div style="margin-bottom: 40px;">
+          <span class="eyebrow">預約切磋</span>
+          <h2 style="color: white; margin-bottom: 12px;">與一流科技展開合作</h2>
+          <p style="color: var(--muted);">你是最懂模型的開發者，我們是最懂用戶的 Sparring Partner。留下資訊，讓我們聊聊如何讓你的產品變得更好。</p>
+        </div>
+        
+        <form id="apply-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>姓名 / 稱呼</label>
+            <input type="text" name="name" required placeholder="例如：林資工">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>GitHub Profile / 個人作品集</label>
+            <input type="url" name="github" placeholder="https://github.com/username">
+          </div>
+          <div class="form-group">
+            <label>目前開發中的產品連結 (選填)</label>
+            <input type="url" name="product_url" placeholder="https://yourproduct.com">
+          </div>
+          <div class="form-group">
+            <label>主要使用的技術棧</label>
+            <input type="text" name="tech_stack" placeholder="例如：Python, Next.js, PyTorch">
+          </div>
+          <div class="form-group">
+            <label>你想解決什麼樣的互動痛點？</label>
+            <textarea name="intent" rows="4" placeholder="例如：我的模型能輸出精準數據，但前端展示太過凌亂..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">傳送合作意圖</button>
+        </form>
+
+        <div id="success-screen">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="margin-bottom: 24px;">
+            <circle cx="32" cy="32" r="30" stroke="var(--accent)" stroke-width="2"/>
+            <path d="M20 32L28 40L44 24" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h2 style="color: white;">驗證 Loop 運行成功</h2>
+          <p style="color: var(--muted); margin-bottom: 24px;">我們的 AI 代理人已將你的意圖傳達給創辦人。<br>我們會帶著建設性的提議，盡快與你切磋。</p>
+          <div class="mono">[STATUS: DELIVERED TO FOUNDER_INBOX]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="section" style="padding: 60px 0; border-top: 1px solid var(--border);">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted);">
+      <div>© 2026 一流科技 (Yiliu Technology)</div>
+      <div style="font-family: var(--font-mono);">DECODING INTENT, ENCODING EMOTION.</div>
+    </div>
+  </footer>
+
+  <div class="tweaks-panel">
+    <strong>Design Tweaks</strong>
+    <div style="margin-top: 8px;">
+      <label style="display: block; margin-bottom: 4px;">Primary Accent</label>
+      <input type="color" value="#2F6FEB" onchange="document.documentElement.style.setProperty('--accent', `oklch(from ${this.value} l c h)`)">
+    </div>
+  </div>
+
+  <script>
+    async function handleSubmit(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch('/api/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          console.log("Intent captured and saved:", data);
+          // UI feedback
+          document.getElementById('apply-form').style.display = 'none';
+          document.getElementById('success-screen').style.display = 'block';
+        } else {
+          console.error("Submission failed:", response.statusText);
+          alert("提交失敗，請稍後再試。");
+        }
+      } catch (error) {
+        console.error("Error submitting form:", error);
+        alert("連線出錯，請檢查伺服器狀態。");
+      }
+    }
+  </script>    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "accentColor": "#2F6FEB",
+      "fontScale": 1
+    }/*EDITMODE-END*/;
+  </script>
+</body>
+</html>
